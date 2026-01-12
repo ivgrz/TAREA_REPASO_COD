@@ -1,6 +1,12 @@
 class Hora:
 
 	def __init__(self, hora: int, minuto: int, segundo: int):
+		"""
+		Constructor de la clase 'Hora'
+		:param hora: int
+		:param minuto: int
+		:param segundo: int
+		"""
 		self.__hora = hora
 		self.__minuto = minuto
 		self.__segundo = segundo
@@ -9,6 +15,7 @@ class Hora:
 	# GETTERS
 
 	def get_hora(self) -> int:
+
 		return self.__hora
 	def get_minuto(self) -> int:
 		return self.__minuto
@@ -29,12 +36,19 @@ class Hora:
 
 
 	def convertir_segundos(self):
-
+		"""
+		Logica de segundos a hora
+		:return:
+		"""
 		if self.__segundo >= 60:
 			acarreo_minutos = self.__segundo // 60
 			self.__segundo %= 60
 			self.__minuto += acarreo_minutos
 	def convertir_minutos(self):
+		"""
+		Logica de minutos a horas
+		:return: float
+		"""
 		if self.__minuto >= 60:
 
 			acarreo_horas = self.__minuto // 60
@@ -47,14 +61,22 @@ class Hora:
 
 
 	def incrementar_minutos(self, minutos):
-
+		"""
+		Incremento de minutos
+		:param minutos: int
+		:return: int
+		"""
 		self.__minuto += minutos
 		self.convertir_minutos()
 		return self
 
 
 	def incrementar_segundos(self, segundos):
-
+		"""
+		Incremento de segundos
+		:param segundos: int
+		:return: int
+		"""
 		self.__segundo += segundos
 		self.convertir_segundos()
 		return self
@@ -62,11 +84,19 @@ class Hora:
 
 
 	def incrementar_horas(self, horas):
-
+		"""
+		Incremento de horas
+		:param horas: int
+		:return: int
+		"""
 		self.__hora = (self.__hora + horas) % 24
 
 	# Mostrar formato 12 horas
 	def mostrar_formato_12horas(self):
+		"""
+		Muestra formato de 12 horas
+		:return: int
+		"""
 		horas_12 = self.__hora % 12
 		if horas_12 == 0:
 			horas_12 = 12
